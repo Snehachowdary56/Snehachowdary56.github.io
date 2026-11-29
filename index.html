@@ -128,6 +128,7 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:.92rem}
       <a href="#pin-recommendations">7. Graph-based recommendations</a>
       <a href="#digital-banking">8. Product analytics &amp; A/B test</a>
       <a href="#market-quality">9. Equity market quality</a>
+      <a href="#gtm-toolkit">10. GTM toolkit: case studies, assets &amp; CRM</a>
     </nav>
   </div>
 </header>
@@ -501,6 +502,41 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:.92rem}
         <ul class="tight">
           <li><strong>Real order-book data:</strong> my quotes are only the best price. Full depth-of-book data would show queue position, which drives fill rates on inverted venues.</li>
           <li><strong>Advice as a trade-off:</strong> for one client, moving flow off the inverted venue gains 0.78 bps per fill but cuts its fill rate by 9 points. I would present both, because the right answer depends on how urgent the client's orders are.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="case" id="gtm-toolkit">
+  <div class="wrap">
+    <div class="read">
+      <p class="label">Case study 10 · Personal project · 2026</p>
+      <h2>A GTM toolkit: an AI agent that writes case studies without inventing results, and checks that keep sales assets and CRM data current</h2>
+      <div class="meta"><span class="chip">AI agents</span><span class="chip">Case studies</span><span class="chip">Decks (Google Slides)</span><span class="chip">CRM data quality</span><span class="chip">Python</span><span class="chip">pytest</span></div>
+      <p><a href="https://snehachowdary56.github.io/gtm-toolkit/">Live case study library</a> ·
+         <a href="https://snehachowdary56.github.io/gtm-toolkit/case-studies.pptx">Case study deck (.pptx)</a> ·
+         <a href="https://github.com/Snehachowdary56/gtm-toolkit">Code on GitHub</a></p>
+      <p class="label">Problem</p>
+      <p>Sales and Marketing teams lose time to work that slips through the cracks: case studies that are never written, decks that go out with an old brand, and CRM records full of duplicates. AI can draft content quickly, but a case study with a made-up result is worse than none. I wanted tools that do the repetitive work and refuse to publish anything that is not backed by the facts.</p>
+      <p class="label">What I did</p>
+      <ul class="tight">
+        <li><strong>Case study agent:</strong> turns project notes into a case study (challenge, solution, results), checks it, and sends any problems back to the writer to fix. It publishes only when every number matches the notes and the brand voice rules pass. It works with a template writer or with an LLM.</li>
+        <li><strong>4 case studies and a deck:</strong> written from my own projects with their real results, shown in a filterable library and an on-brand 5-slide deck that imports into Google Slides. One draft needed a revision (a sentence over 28 words) before it passed.</li>
+        <li><strong>Asset library check:</strong> on a sample library of 40 decks, case studies and one-pagers it found all 17 planted problems: 6 outdated, 5 off-brand, 3 without an owner, 2 duplicates and 1 finished project with no case study.</li>
+        <li><strong>CRM accuracy:</strong> on 312 made-up contacts it found all 60 planted problems (duplicates, invalid emails, missing fields, stale contacts, non-standard stages), built a nurture list of 80 clean, consented leads, and counted 58 of 67 customers ready for client gifting.</li>
+        <li><strong>Checked automatically:</strong> 20 tests, including a stand-in LLM that invents a result so the test proves the agent rejects it.</li>
+      </ul>
+    </div>
+    <div class="figs">
+      <figure><img src="img/gtm-deck.png" alt="Case study slide: title Optical component test lab: Data engineering, AI chatbot. Challenge and solution on the left; a results panel on the right shows 4,848 raw readings cleaned, 100% of 60 test questions answered correctly and 42 automated tests." loading="lazy"><figcaption>One idea per slide: the result first, then what it means.</figcaption></figure>
+      <figure><img src="img/gtm-library.png" alt="Asset library check: counts of 6 stale, 5 off brand, 3 no owner, 2 duplicate title and 1 missing case study, above a table listing each asset and the fix." loading="lazy"><figcaption>Every flagged asset comes with the fix.</figcaption></figure>
+    </div>
+    <div class="read">
+      <p class="label">What I would change now</p>
+      <div class="change">
+        <ul class="tight">
+          <li><strong>Connect the real tools:</strong> read the asset library from Google Drive and the contacts from a CRM such as HubSpot instead of CSV files.</li>
+          <li><strong>Client quotes:</strong> add an approved quote to each case study, with a check that the client signed off.</li>
         </ul>
       </div>
     </div>
