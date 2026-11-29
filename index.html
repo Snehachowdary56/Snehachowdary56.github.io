@@ -129,6 +129,8 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:.92rem}
       <a href="#digital-banking">8. Product analytics &amp; A/B test</a>
       <a href="#market-quality">9. Equity market quality</a>
       <a href="#gtm-toolkit">10. GTM toolkit: case studies, assets &amp; CRM</a>
+      <a href="#travel-search-elt">11. Travel search ELT pipeline (Airflow, dbt)</a>
+      <a href="#more-projects">More projects</a>
     </nav>
   </div>
 </header>
@@ -541,6 +543,54 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:.92rem}
       </div>
     </div>
   </div>
+</section>
+<section class="case" id="travel-search-elt">
+  <div class="wrap">
+    <div class="read">
+      <p class="label">Case study 11 · Personal project · 2026</p>
+      <h2>An ELT pipeline for a travel deals app: 1 million events through Airflow and dbt, with every number reconciled</h2>
+      <div class="meta"><span class="chip">Airflow</span><span class="chip">dbt</span><span class="chip">DuckDB</span><span class="chip">SQL</span><span class="chip">Python</span><span class="chip">Reverse ETL</span><span class="chip">LookML</span></div>
+      <p><a href="https://snehachowdary56.github.io/travel-search-elt/">Live pipeline report</a> ·
+         <a href="https://github.com/Snehachowdary56/travel-search-elt">Code on GitHub</a></p>
+      <p class="label">Problem</p>
+      <p>Data from an app arrives messy: clients retry and send the same event twice, events arrive late, a new app release adds fields, and some rows are simply broken. Analysts and marketing still need tables they can trust every hour, and nobody should be able to see customer emails by accident.</p>
+      <p class="label">What I did</p>
+      <ul class="tight">
+        <li><strong>Loading from 3 sources:</strong> hourly event log files (only new files, so reruns are safe), the app's users table (only rows changed since the last sync), and a paginated partner API with retries. 1,055,300 event rows load in 12 seconds.</li>
+        <li><strong>Data quality:</strong> 1,050 broken rows are set aside with a reason instead of stopping the load, and 5,294 duplicate events are removed.</li>
+        <li><strong>dbt models:</strong> staging, core, analytical and marketing tables. The main fact table is incremental by load time, so 300 late events from earlier days still land. 47 of 47 models and tests pass, and bookings and revenue match the source exactly.</li>
+        <li><strong>Governance:</strong> every build checks that each table has an owner and description, key tables have enforced contracts and a tested key, and email addresses appear only in a protected marketing table.</li>
+        <li><strong>Back to the business:</strong> Looker views sit on the analytics tables, and a reverse ETL sync sends only changed contacts to a CRM (5,769 contacts, then only the rows that changed).</li>
+        <li><strong>Orchestrated and tested:</strong> an hourly Airflow DAG; 19 tests plus a full Airflow run in CI.</li>
+      </ul>
+    </div>
+    <div class="figs">
+      <figure><img src="img/elt-report.png" alt="Pipeline report showing 1,055,300 raw rows loaded in 12 seconds, 5,294 duplicates removed, 1,050 invalid rows quarantined, 1,070,306 unique events, 47 dbt models and tests passed, 0 governance problems and 5,769 contacts synced." loading="lazy"><figcaption>Every run publishes its numbers.</figcaption></figure>
+      <figure><img src="img/elt-quality.png" alt="Data quality section listing quarantined rows by reason: missing user id, negative price and invalid timestamp, followed by the daily search funnel table." loading="lazy"><figcaption>Bad rows are kept with a reason, not lost.</figcaption></figure>
+    </div>
+    <div class="read">
+      <p class="label">What I would change now</p>
+      <div class="change"><ul class="tight">
+        <li><strong>Move the warehouse to Snowflake:</strong> the dbt models only need a new target; the loads would then run in parallel.</li>
+        <li><strong>Alerting:</strong> send a message to the team channel when freshness or a dbt test fails.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+<section class="case" id="more-projects">
+  <div class="wrap"><div class="read">
+    <p class="label">More projects</p>
+    <h2>Other work on GitHub</h2>
+    <ul class="tight">
+      <li><a href="https://github.com/Snehachowdary56/realtime-fraud-scoring">Real-time fraud scoring</a> (Java, Spring Boot, Kafka, MySQL): streams transactions through Kafka; composite indexes cut query time from 279 ms to 0.26 ms on 500,000 rows.</li>
+      <li><a href="https://github.com/Snehachowdary56/kitchen-robot-telemetry">Kitchen robot telemetry</a> (Python, FastAPI, PostgreSQL, AWS): 2,760 of 2,760 readings delivered with 0 duplicates through 3 network failures.</li>
+      <li><a href="https://github.com/Snehachowdary56/finops-devops">Cloud cost platform on Kubernetes</a> (Docker, Kubernetes, Terraform, AWS): least-privilege RBAC, Prometheus monitoring, cost forecasts and anomaly detection.</li>
+      <li><a href="https://github.com/Snehachowdary56/voice-order-agent">Voice ordering agent</a> (Python, speech-to-text, LLM): 240 spoken orders evaluated under noise; 35 of 35 off-menu requests kept out.</li>
+      <li><a href="https://github.com/Snehachowdary56/train-control-sim">Train control simulator</a> (C++17): about 17,800 position reports in a 12-train stress test with 0 safety violations and no data races.</li>
+      <li><a href="https://github.com/Snehachowdary56/payrollapi">Payroll API</a> (C#, ASP.NET Core, SQL Server, Vue): 9 endpoints; stored procedures tested against SQL Server 2022 in CI.</li>
+      <li><a href="https://github.com/Snehachowdary56/ai-enablement-mcp">AI enablement kit</a> (TypeScript, MCP, n8n): an MCP server and 2 n8n automations; 29 tests.</li>
+    </ul>
+  </div></div>
 </section>
 </main>
 
