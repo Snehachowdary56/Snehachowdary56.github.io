@@ -130,6 +130,8 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:.92rem}
       <a href="#market-quality">9. Equity market quality</a>
       <a href="#gtm-toolkit">10. GTM toolkit: case studies, assets &amp; CRM</a>
       <a href="#travel-search-elt">11. Travel search ELT pipeline (Airflow, dbt)</a>
+      <a href="#claims-portal-qa">12. Business analysis and QA: claims portal</a>
+      <a href="#ai-test-designer">13. AI test designer: AI drafts, people decide</a>
       <a href="#more-projects">More projects</a>
     </nav>
   </div>
@@ -573,6 +575,60 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:.92rem}
       <div class="change"><ul class="tight">
         <li><strong>Move the warehouse to Snowflake:</strong> the dbt models only need a new target; the loads would then run in parallel.</li>
         <li><strong>Alerting:</strong> send a message to the team channel when freshness or a dbt test fails.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+<section class="case" id="claims-portal-qa">
+  <div class="wrap">
+    <div class="read">
+      <p class="label">Case study 12 · Business analysis and QA · 2026</p>
+      <h2>From client requirements to tested release: business analysis and QA for a claims portal</h2>
+      <div class="meta"><span class="chip">Requirements</span><span class="chip">User stories</span><span class="chip">Use cases</span><span class="chip">Test plan</span><span class="chip">Playwright</span><span class="chip">API testing</span></div>
+      <p><a href="https://github.com/Snehachowdary56/claims-portal-qa">Code and documents on GitHub</a> ·
+         <a href="https://snehachowdary56.github.io/claims-portal/">The solution under test</a></p>
+      <p class="label">Problem</p>
+      <p>An insurer's customers emailed claims and receipts, and staff re-keyed them and emailed back when something was missing. A new claims portal had to stop incomplete or ineligible claims before they reached staff, and the client needed to know it was ready to release.</p>
+      <p class="label">What I did</p>
+      <ul class="tight">
+        <li><strong>Requirements:</strong> a Solution Requirements Specification with 16 requirements and business rules, 5 user stories with acceptance criteria (Given/When/Then), 2 use cases with alternate flows, and process diagrams of the current email process and the future portal.</li>
+        <li><strong>Gaps:</strong> 7 questions for the client that the requirements did not answer, such as whether the same claim can be submitted twice and which time zone decides "today", each with why it matters and a proposed answer.</li>
+        <li><strong>Testing:</strong> a risk-based test plan and 31 test cases; 39 automated API and Playwright runs at every boundary (amount 0, 0.01, the limit and one cent over; today, tomorrow, 12 months and one day more).</li>
+        <li><strong>Defects beyond the written requirements:</strong> the API accepted an impossible date (2026-02-30), and a malformed request returned an HTML page with a stack trace. Both are logged with steps, cause and a suggested fix, and stay visible as expected failures until fixed.</li>
+        <li><strong>Traceability:</strong> a matrix rebuilt on every run links all 16 requirements to their tests; the build fails if a requirement has none.</li>
+      </ul>
+    </div>
+    <div class="figs">
+      <figure><img src="img/qa-traceability.png" alt="Traceability matrix: requirements FR-01 to FR-07 with their descriptions, the test cases that cover each one, and the status Covered, passing." loading="lazy"><figcaption>Every requirement points to the tests that prove it.</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="case" id="ai-test-designer">
+  <div class="wrap">
+    <div class="read">
+      <p class="label">Case study 13 · AI in testing · 2026</p>
+      <h2>Letting AI draft the tests, and checking every one before it runs</h2>
+      <div class="meta"><span class="chip">LLM</span><span class="chip">AI-assisted testing</span><span class="chip">Human review</span><span class="chip">Playwright</span><span class="chip">Python</span></div>
+      <p><a href="https://github.com/Snehachowdary56/ai-test-designer">Code on GitHub</a></p>
+      <p class="label">Problem</p>
+      <p>AI can write test cases in seconds, but it also invents rules, repeats itself and writes tests that are simply wrong. I wanted the speed without trusting the output blindly.</p>
+      <p class="label">What I did</p>
+      <ul class="tight">
+        <li><strong>Draft:</strong> an LLM wrote 38 test cases from the claims portal's requirements and user stories.</li>
+        <li><strong>Automatic gate:</strong> stopped 6 before anyone looked at them: 2 expected error messages the specification never defines (one used the wrong coverage limit for the policy), 2 duplicates, 1 linked to a requirement that does not exist, and 1 with no expected result.</li>
+        <li><strong>Human review:</strong> I rejected 2 more that the gate could not see, which assumed amounts are rounded and long descriptions are cut short; the rules say both are rejected.</li>
+        <li><strong>Run and triage:</strong> the 30 approved cases ran as API and Playwright tests; 27 passed. Of the 3 failures, 2 were real product defects (a misleading message for "1,000.00", and a description sent as a number accepted), and 1 was the AI's own mistake: it used a label the form does not have. I fixed that test and it passed.</li>
+        <li><strong>Measured:</strong> the AI covered 15 of 16 requirements, missed one the manual suite covered, and added 6 edge cases the manual suite did not have.</li>
+      </ul>
+    </div>
+    <div class="figs">
+      <figure><img src="img/ai-test-funnel.png" alt="Funnel: 38 drafted, 6 stopped by the automatic gate, 2 rejected in human review, 30 approved and run, 27 passed on the first run, 2 product defects found and 1 AI test error caught." loading="lazy"><figcaption>21% of the AI's drafts would have been wrong to run.</figcaption></figure>
+    </div>
+    <div class="read">
+      <p class="label">What I learned</p>
+      <div class="change"><ul class="tight">
+        <li>The AI was fastest at edge cases people skip, like leading spaces and unpadded dates.</li>
+        <li>It was weakest at knowing what the client actually decided. Checking against the requirements, not against what sounds sensible, is the part that cannot be handed over.</li>
       </ul></div>
     </div>
   </div>
