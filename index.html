@@ -143,13 +143,13 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:.92rem}
     <div class="read">
       <p class="label">Case study 1 · B.Tech capstone · Team of 3 · 2025</p>
       <h2>A resume screening tool recruiters could read at a glance</h2>
-      <div class="meta"><span class="chip">Python</span><span class="chip">Streamlit</span><span class="chip">NLP</span><span class="chip">XGBoost</span></div>
+      <div class="meta"><span class="chip">Python</span><span class="chip">Streamlit</span><span class="chip">NLP</span><span class="chip">scikit-learn</span></div>
       <p class="label">Problem</p>
       <p>Recruiters screen hundreds of resumes by hand, and that is where inconsistency and bias creep in. We built a tool that scores a resume against job domains so a recruiter sees the evidence behind a recommendation, not just a yes or no.</p>
       <p class="label">What I worked on</p>
       <ul class="tight">
         <li>The Streamlit interface: a two-item sidebar (Home, Resume Screening), a drag-and-drop PDF upload, per-domain score bars, a domain expertise chart and a final status message.</li>
-        <li>The scoring engine behind it, trained on 400 labeled resumes. We compared five models; XGBoost performed best with 92% accuracy and a 0.93 F1-score.</li>
+        <li>The scoring engine behind it: TF-IDF features and a classifier that sorts resumes into 25 job categories, plus skill scores across 17 areas.</li>
         <li>Written test cases for the three situations a recruiter meets: a strong match (scored 87%), an unrelated resume (24%) and a mixed one (72%), plus an error state for files that are not resumes.</li>
       </ul>
     </div>
@@ -170,6 +170,13 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:.92rem}
           <li><strong>Plain language:</strong> "Suggest To Recruit as Data Scientist" overstates what a score can tell you. "Strong match for Data Scientist" leaves the decision with the recruiter, which was the point of reducing bias.</li>
         </ul>
       </div>
+      <p class="label">What I found when I rebuilt it (2026)</p>
+      <ul class="tight">
+        <li>The public dataset has 962 rows but only 166 unique resumes. With a random split, 192 of 193 test resumes were also in training, which pushed accuracy to 99.5%. Our original numbers were inflated the same way.</li>
+        <li>Tested only on unseen resumes (3-fold cross-validation, repeated 5 times), Linear SVM did best at 87% accuracy (macro F1 0.83), ahead of XGBoost at 82%.</li>
+        <li>Swapping only names and pronouns changed 0 of 664 predictions. The app now uses the trained model, matches skills as whole words, and has 5 tests running in CI.</li>
+      </ul>
+      <p><a href="https://github.com/Snehachowdary56/ai-resume-screening">Code and full results on GitHub</a></p>
     </div>
   </div>
 </section>
