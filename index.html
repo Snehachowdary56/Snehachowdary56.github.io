@@ -132,6 +132,8 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:.92rem}
       <a href="#travel-search-elt">11. Travel search ELT pipeline (Airflow, dbt)</a>
       <a href="#claims-portal-qa">12. Business analysis and QA: claims portal</a>
       <a href="#ai-test-designer">13. AI test designer: AI drafts, people decide</a>
+      <a href="#pm-tracker">14. Maintenance tracker on Power Platform</a>
+      <a href="#energy-forecast">15. Energy demand forecast on Databricks</a>
       <a href="#more-projects">More projects</a>
     </nav>
   </div>
@@ -640,13 +642,71 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:.92rem}
     </div>
   </div>
 </section>
+<section class="case" id="pm-tracker">
+  <div class="wrap">
+    <div class="read">
+      <p class="label">Case study 14 · Process improvement · 2026</p>
+      <h2>Tracking preventive maintenance with Power Apps, Power Automate and Power BI</h2>
+      <div class="meta"><span class="chip">SharePoint</span><span class="chip">Power Apps</span><span class="chip">Power Automate</span><span class="chip">Power BI</span><span class="chip">DAX</span></div>
+      <p><a href="https://github.com/Snehachowdary56/pm-tracker-power-platform">Code and formulas on GitHub</a></p>
+      <p class="label">Problem</p>
+      <p>At many generating stations, preventive maintenance (PM) lives in a spreadsheet. Planners find overdue work late, status depends on someone updating the sheet, and the monthly report is rebuilt by hand. I wanted one place where work is closed, overdue work is flagged automatically, and the report is a refresh.</p>
+      <p class="label">What I built (sample data: 4 stations, 120 assets, 914 PM work orders)</p>
+      <ul class="tight">
+        <li><strong>SharePoint list:</strong> one source of truth for every PM work order, with station, asset, criticality, due and completed dates.</li>
+        <li><strong>Power Apps:</strong> open work first, overdue rows in red, search by station or asset, and a Mark complete button that writes back to SharePoint (tested on an overdue boiler feed pump PM).</li>
+        <li><strong>Power Automate:</strong> every morning at 7:00 Atlantic, the planner gets an email table of overdue work orders, oldest first. Test run: 32 overdue, email received.</li>
+        <li><strong>Power BI:</strong> DAX measures for PM compliance (75.3% completed within 3 days of due), overdue backlog by station (Trenton 10, Lingan 9, Point Tupper 7, Tufts Cove 6), and planned vs forced outage hours, with a criticality filter.</li>
+        <li><strong>Process:</strong> current and future process map, and a one-page PM standard defining on time, overdue and compliance.</li>
+      </ul>
+    </div>
+    <div class="figs">
+      <figure><img src="img/pm-powerbi.jpg" alt="Power BI dashboard: PM compliance 75.28%, 32 overdue PMs, overdue PMs by station bar chart, outage hours by station split into planned and forced." loading="lazy"><figcaption>Power BI on the live SharePoint list.</figcaption></figure>
+      <figure><img src="img/pm-powerapp.jpg" alt="Power Apps PM Tracker: list of open work orders highlighted in red, details of work order WO00025 with a Mark complete button." loading="lazy"><figcaption>Overdue work first, closed where it happens.</figcaption></figure>
+    </div>
+    <div class="read">
+      <p class="label">What I learned</p>
+      <div class="change"><ul class="tight">
+        <li>The CSV import stored dates as text, so every tool needed a conversion; in a real list I would set Date columns first.</li>
+        <li>Searching several columns is not delegated to SharePoint, which is fine for 1,000 rows but would need a different design at scale.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+<section class="case" id="energy-forecast">
+  <div class="wrap">
+    <div class="read">
+      <p class="label">Case study 15 · Energy analytics · 2026</p>
+      <h2>Forecasting Ontario electricity demand in Databricks</h2>
+      <div class="meta"><span class="chip">Databricks</span><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Forecasting</span><span class="chip">LLM assistant</span></div>
+      <p><a href="https://github.com/Snehachowdary56/ontario-demand-databricks">Code on GitHub</a></p>
+      <p class="label">Problem</p>
+      <p>Large electricity users pay partly based on demand in Ontario's peak hours, so knowing when the next peak is likely, and how much to trust that forecast, matters every day.</p>
+      <p class="label">What I did</p>
+      <ul class="tight">
+        <li><strong>Pipeline:</strong> 34,272 hourly readings from the grid operator (IESO), 2023 to 2026, from raw files to clean tables in Databricks, refreshed from IESO on each run.</li>
+        <li><strong>Data quality:</strong> found 1 missing hour and filled it. My first spike rule wrongly removed 73 real heat-wave hours, so I replaced it and added a test that heat waves are kept.</li>
+        <li><strong>Forecast:</strong> day-ahead model with 3.4% error over all 8,760 hours of 2025, 24% better than the best simple baseline; daily peak hour within 1 hour on 74.5% of days.</li>
+        <li><strong>Dashboard and assistant:</strong> published Databricks dashboard (monthly energy, peak hours, forecast vs actual) and an LLM assistant that answers only through 6 approved queries.</li>
+      </ul>
+    </div>
+    <div class="figs">
+      <figure><img src="img/demand-forecast.jpg" alt="Line chart of actual and forecast Ontario demand over the last 14 days of the 2025 back-test; the forecast closely follows the actual." loading="lazy"><figcaption>Forecast vs actual, last 14 days of the 2025 test.</figcaption></figure>
+    </div>
+    <div class="read">
+      <p class="label">What I learned</p>
+      <div class="change"><ul class="tight">
+        <li>Testing on real data caught both problems that sample data hid.</li>
+        <li>The biggest gain came from one honest feature: the last value known at forecast time.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
 <section class="case" id="more-projects">
   <div class="wrap"><div class="read">
     <p class="label">More projects</p>
     <h2>Other work on GitHub</h2>
     <ul class="tight">
-      <li><a href="https://github.com/Snehachowdary56/pm-tracker-power-platform">Preventive maintenance tracker on Power Platform</a> (SharePoint, Power Apps, Power Automate, Power BI): 914 PM work orders across 4 generating stations (sample data); app flags overdue work and marks it complete, a daily flow emails the overdue list, and a Power BI dashboard tracks PM compliance (75.3%), backlog by station and planned vs forced outage hours.</li>
-      <li><a href="https://github.com/Snehachowdary56/ontario-demand-databricks">Ontario electricity demand on Databricks</a> (Databricks, Python, SQL, LLM): pipeline over 34,272 hourly readings, a day-ahead forecast with 3.4% error (24% better than the best baseline across 2025), a dashboard, and an LLM assistant limited to 6 approved queries.</li>
       <li><a href="https://github.com/Snehachowdary56/realtime-fraud-scoring">Real-time fraud scoring</a> (Java, Spring Boot, Kafka, MySQL): streams transactions through Kafka; composite indexes cut query time from 279 ms to 0.26 ms on 500,000 rows.</li>
       <li><a href="https://github.com/Snehachowdary56/kitchen-robot-telemetry">Kitchen robot telemetry</a> (Python, FastAPI, PostgreSQL, AWS): 2,760 of 2,760 readings delivered with 0 duplicates through 3 network failures.</li>
       <li><a href="https://github.com/Snehachowdary56/finops-devops">Cloud cost platform on Kubernetes</a> (Docker, Kubernetes, Terraform, AWS): least-privilege RBAC, Prometheus monitoring, cost forecasts and anomaly detection.</li>
