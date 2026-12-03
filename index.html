@@ -134,6 +134,7 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:.92rem}
       <a href="#ai-test-designer">13. AI test designer: AI drafts, people decide</a>
       <a href="#pm-tracker">14. Maintenance tracker on Power Platform</a>
       <a href="#energy-forecast">15. Energy demand forecast on Databricks</a>
+      <a href="#alert-triage">16. AI-assisted security alert triage</a>
       <a href="#more-projects">More projects</a>
     </nav>
   </div>
@@ -702,6 +703,36 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:.92rem}
     </div>
   </div>
 </section>
+<section class="case" id="alert-triage">
+  <div class="wrap">
+    <div class="read">
+      <p class="label">Case study 16 · Security operations · 2026</p>
+      <h2>Turning 200 security alerts into 10 tickets, with AI that cannot make things up</h2>
+      <div class="meta"><span class="chip">Python</span><span class="chip">PowerShell</span><span class="chip">Bash</span><span class="chip">LLM</span><span class="chip">Security operations</span></div>
+      <p><a href="https://github.com/Snehachowdary56/soc-alert-triage">Code on GitHub</a></p>
+      <p class="label">Problem</p>
+      <p>Security teams receive hundreds of alerts a day. Most are repeats or routine noise, so real attacks get buried, and an AI summary is only useful if it never invents an IP address, a user or a server.</p>
+      <p class="label">What I built (sample data: 200 alerts from sign-in, email, endpoint, firewall and DNS sources)</p>
+      <ul class="tight">
+        <li><strong>Validate and group:</strong> dropped 3 duplicate alerts with a logged reason and grouped related alerts into 110 incidents, for example 40 failed logins from one IP became 1 incident.</li>
+        <li><strong>Correlate and enrich:</strong> linked activity for the same user or device within an hour (failed logins followed by a success), and added context: threat list, location outside Canada, privileged account, critical server, phishing domain.</li>
+        <li><strong>Score and ticket:</strong> rule-based scores with the reasons written out; 100 incidents closed as routine and 10 Jira-style tickets created, 6 escalated. All 6 planted attacks were escalated: brute force then admin login, phishing click, malware calling a known bad server, impossible travel.</li>
+        <li><strong>AI with guardrails:</strong> emails, passwords, tokens and keys are masked before any AI call; the model sees only incident facts and must answer "NEEDS HUMAN REVIEW" when unsure; any IP, user, host or domain not in the evidence rejects the answer; if the API fails, a template summary is used.</li>
+        <li><strong>Runs anywhere:</strong> one command in PowerShell or Bash; 26 tests run on Linux and Windows on every change.</li>
+      </ul>
+    </div>
+    <div class="figs">
+      <figure><img src="img/soc-triage.jpg" alt="Table of 10 security tickets: SEC-001 to SEC-006 are High severity and escalated (failed login, suspicious connection, phishing email, successful login, malware detected, foreign login); SEC-007 to SEC-010 are Medium and not escalated." loading="lazy"><figcaption>The analyst queue after triage: 10 tickets instead of 200 alerts.</figcaption></figure>
+    </div>
+    <div class="read">
+      <p class="label">What I learned</p>
+      <div class="change"><ul class="tight">
+        <li>Most of the value is in grouping and context, not in the AI: the rules cut the queue by 95% before any model was called.</li>
+        <li>An AI summary needs a check that every name in it is in the evidence; asking the model to be careful is not enough.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
 <section class="case" id="more-projects">
   <div class="wrap"><div class="read">
     <p class="label">More projects</p>
@@ -713,6 +744,8 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:.92rem}
       <li><a href="https://github.com/Snehachowdary56/voice-order-agent">Voice ordering agent</a> (Python, speech-to-text, LLM): 240 spoken orders evaluated under noise; 35 of 35 off-menu requests kept out.</li>
       <li><a href="https://github.com/Snehachowdary56/train-control-sim">Train control simulator</a> (C++17): about 17,800 position reports in a 12-train stress test with 0 safety violations and no data races.</li>
       <li><a href="https://github.com/Snehachowdary56/payrollapi">Payroll API</a> (C#, ASP.NET Core, SQL Server, Vue): 9 endpoints; stored procedures tested against SQL Server 2022 in CI.</li>
+      <li><a href="https://github.com/Snehachowdary56/it-helpdesk-toolkit">IT help desk toolkit</a> (PowerShell, Python, Bash, Active Directory): onboarding, offboarding and password resets on a real AD test domain, a ticketing tool with SLAs (92.9% resolved on time in a simulated 255-ticket month), printer and PC setup checks tested on Windows, and 11 runbooks and knowledge base articles.</li>
+      <li><a href="https://snehachowdary56.github.io/cyber-risk-assessment-toolkit">Cyber risk assessment process</a> (Python, Excel): questionnaires mapped to the NIST Cybersecurity Framework and 29 risks scored into a register with owners and remediation steps; 29 tests.</li>
       <li><a href="https://github.com/Snehachowdary56/ai-enablement-mcp">AI enablement kit</a> (TypeScript, MCP, n8n): an MCP server and 2 n8n automations; 29 tests.</li>
     </ul>
   </div></div>
