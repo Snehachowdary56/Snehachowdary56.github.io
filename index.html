@@ -402,6 +402,8 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:.92rem}
       <p class="label">How I tried to break it</p>
       <p>29 tests run on Linux and Windows: a supply that stops answering in the middle of a board (the output must still be off afterwards), timeouts that clear after retries and ones that never do, limits exactly on the edge, calibration due today, a plan with low above high, and bad rows in the register.</p>
       <p>Testing on real Windows machines matters. In my IT help desk toolkit, the tests on a Windows runner found a bug I would not have seen on my laptop: when exactly one service was stopped, Windows PowerShell 5.1 could not count it, so the report said "OK" instead of a warning. I fixed it and added a regression test.</p>
+          <li><a href="https://github.com/Snehachowdary56/digital-banking-service1">Digital banking service</a> (Java, Spring Boot, REST + GraphQL, MSSQL, JWT, Angular): full-stack accounts & payments microservice with JWT security, JUnit/Spring integration tests, an Angular frontend, Docker, and GitHub Actions CI.</li>
+      <li><a href="https://github.com/Snehachowdary56/loan-credit-service">Loan &amp; credit-decisioning service</a> (Java, Spring Boot, REST, MSSQL, Angular): rules-based credit decisioning over a versioned REST API with an Angular micro-frontend, tests, and GitHub Actions CI.</li>
     </div>
     <div class="figs">
       <figure><img src="img/labtest-run.png" alt="Terminal output: ten boards tested, nine PASS and REG-0007 FAIL on the 4.5, 5.0 and 6.0 volt steps, 90 percent yield, then an equipment check showing multimeter DMM-03 calibration expired." loading="lazy"><figcaption>One command tests 10 boards; the equipment check flags an expired meter.</figcaption></figure>
